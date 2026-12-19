@@ -15,4 +15,39 @@
 <script>
 for(let i=0;i<22;i++)rings.innerHTML+='<ellipse cx="'+(65+i*9)+'" cy="75" rx="53" ry="68" transform="rotate('+i*5+' '+(65+i*9)+' 75)"/>'
 sample.onclick=()=>Object.entries({product:'UAF Design Entrance Coaching',audience:'Class 11 and 12 students in Mumbai',budget:25000,benefit:'Build sketching skills with weekly mentor feedback'}).forEach(([k,v])=>brief.elements[k].value=v)
+const money=n=>'₹'+n.toLocaleString('en-IN')
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let key='',rows=[]
+async function api(path,data){
+ notice.textContent=''
+ const res=await fetch('/api/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-Key':key},body:JSON.stringify(data)})
+ const result=await res.json()
+ if(!res.ok)throw Error(result.error)
+ return result
+}
+function fail(e){notice.textContent=e.message;scrollTo(0,0)}
+brief.onsubmit=async e=>{
+ e.preventDefault()
+ const btn=e.target.querySelector('.primary')
+ btn.disabled=true
+ try{
+ const data=Object.fromEntries(new FormData(e.target))
+ data.budget=Number(data.budget)
+ show(await api('campaigns',data))
+ }catch(err){fail(err)}finally{btn.disabled=false}
+}
+function show(r){
+ const b=r.brief, first=r.channels[0][0]
+ const formats={'Google Search':'Search ad','Instagram':'Reel','YouTube':'Short video','LinkedIn':'Sponsored post'}
+ view.innerHTML=`<header><small>SAVED #${r.id}　 /　 ${b.goal.toUpperCase()}　 /　 ${money(b.budget)}</small><button onclick="print()">Print plan</button></header>
+ <h1>${safe(b.product)}</h1><p>For ${safe(b.audience)}</p>
+ <div class=grid><section><small>01　 MEDIA PLAN</small><h2>Channel mix</h2>
+ ${r.channels.map(([name,p,n])=>`<article><header><b>${name} · ${formats[name]}</b> ${p}%　${money(n)}</header><div style="margin-top:8px;background:#eeeafb;border-radius:8px"><div style="background:#7856ee;height:8px;border-radius:8px;width:${p}%"></div></div></article>`).join('')}
+ ${r.reason}</section><aside><small style="color:#e1ff95">02　 CREATIVE DIRECTIONS</small><h2>Show the process</h2>Follow one customer using ${safe(b.product)}. Show the step that helps them achieve this goal — ${safe(b.benefit)}.
+ <h2>Answer a question</h2>Ask what matters most to ${safe(b.audience)}. Reveal the benefit with a product walkthrough and end with “${r.cta}”.</aside></div>
+ <section><small>03　 ${first.toUpperCase()} COPY</small><h2>Test the headline</h2><div class=grid style="grid-template-columns:1fr 1fr">${r.headlines.map((h,i)=>`<article><b>${i?'B · Question':'A · Benefit'}　${money(r.split[i])}</b><h2>${safe(h)}</h2>${safe(r.body)}<p><b>${r.cta} →</b></p></article>`).join('')}</div>
+ <small>04　 EXPERIMENT</small><p>Randomly split the ${first} audience 50/50 for seven days. Use the same visual, body, CTA and placement. The two budgets above are included in ${first} spend.</p>
+ Compare <b>${r.metric}</b>. Prefer the ${r.direction} value only with sufficient evidence. If results are sparse or inconclusive, extend the test before moving spend.</section>`
+ scrollTo(0,0)
+}
 </script></html>

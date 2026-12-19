@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pulse • Campaign studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5fb;color:#201b38;font:16px/1.5 Arial}main,nav{max-width:1050px;margin:auto;padding:22px}nav,header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}strong{font-size:27px;letter-spacing:-1px}b,small{color:#6541db}small{letter-spacing:2px;font-weight:bold}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;margin:6px 0 18px;line-height:1.1}h2{letter-spacing:-.7px;margin:6px 0}section,form,aside{background:white;border-radius:22px;padding:28px;margin-bottom:16px;border:1px solid #e5e2f2;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}aside{background:radial-gradient(ellipse at 95% 5%,#ff97c5,transparent 36%),linear-gradient(140deg,#5324d6,#8866fe);color:white}button,input,select{font:inherit;border-radius:10px;padding:11px 14px;border:1px solid #dcd8ec;background:white;color:inherit}button{cursor:pointer;font-weight:bold;font-size:14px}button:hover{background:#ece6ff}.primary{background:#6236dd;color:white;border:0;padding:15px 24px}.primary:hover{background:#4824af}input,select{display:block;width:100%;margin:5px 0 18px}label{font-weight:bold;font-size:14px}input,select{font-weight:normal;font-size:16px}article{border-top:1px solid #ded9ef;padding:15px 0}p{margin:8px 0 16px}aside article{border-color:#ffffff55}svg{width:100%;height:150px} @media(max-width:700px){.grid{display:block}main,nav{padding:14px}form,section{padding:18px}}
+</style>
+<nav><strong><b>✳</b> Pulse</strong><div><button onclick="location.reload()">New campaign</button> <button onclick="admin()">Admin</button></div></nav>
+<main><div id="notice" role=alert></div><div id="view">
+<small>CAMPAIGN STUDIO</small><h1>Plan your next campaign</h1>
+<div class=grid><form id=brief><header><h2>Campaign brief</h2><button type=button id=sample>Use example</button></header>
+<label>Product or service<input name=product placeholder="e.g. Design entrance coaching" required maxlength=90></label>
+<label>Target audience<input name=audience placeholder="Who do you want to reach?" required maxlength=120></label>
+<div class=grid><label>Campaign goal<select name=goal><option>Leads<option>Awareness<option>Sales</select></label><label>Budget (₹)<input type=number name=budget min=100 max=100000000 required placeholder=25000></label></div>
+<label>Key benefit<input name=benefit placeholder="What will your audience gain?" required maxlength=130></label>
+<button class=primary>Generate campaign →</button></form>
+<aside><svg viewBox="0 0 320 150" fill="none" stroke="#dcff8a" stroke-width="2"><g id=rings></g></svg><h2>Inside your plan</h2><article>01　Two creative directions</article><article>02　Channel mix & ad spend</article><article>03　Ready-to-edit ad copy</article><article>04　A/B headline test</article>Rule-based planning · INR</aside></div></div></main>
+<script>
+for(let i=0;i<22;i++)rings.innerHTML+='<ellipse cx="'+(65+i*9)+'" cy="75" rx="53" ry="68" transform="rotate('+i*5+' '+(65+i*9)+' 75)"/>'
+sample.onclick=()=>Object.entries({product:'UAF Design Entrance Coaching',audience:'Class 11 and 12 students in Mumbai',budget:25000,benefit:'Build sketching skills with weekly mentor feedback'}).forEach(([k,v])=>brief.elements[k].value=v)
+</script></html>

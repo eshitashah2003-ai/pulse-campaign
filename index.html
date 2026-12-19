@@ -50,4 +50,22 @@ function show(r){
  Compare <b>${r.metric}</b>. Prefer the ${r.direction} value only with sufficient evidence. If results are sparse or inconclusive, extend the test before moving spend.</section>`
  scrollTo(0,0)
 }
+function admin(){
+ if(key)return refresh()
+ view.innerHTML='<section><small>ADMIN</small><h2>Campaign history</h2><form id=login><label>Admin key<input type=password required id=secret></label><button class=primary>Open dashboard</button></form></section>'
+ login.onsubmit=e=>{e.preventDefault();key=secret.value;refresh()}
+}
+async function refresh(data){
+ try{
+ rows=await api(data?'archive':'campaigns',data)
+ const active=rows.filter(r=>!r.archived)
+ view.innerHTML=`<header><small>ADMIN　 /　 WORKSPACE</small><button onclick="location.reload()">Sign out</button></header><h1>Campaign activity</h1>
+ <section><header>${[['Total plans',rows.length],['Active',active.length],['Archived',rows.length-active.length],['Active budget',money(active.reduce((n,r)=>n+r.brief.budget,0))]].map(([label,n])=>`<div>${label}<h2>${n}</h2></div>`).join('')}</header></section>
+ <section><input aria-label="Search campaigns" placeholder="Search by product or audience" oninput="list(this.value)"><div id=historyRows></div></section>`
+ list('')
+ }catch(e){key='';fail(e)}
+}
+function list(q){
+ historyRows.innerHTML=rows.map((r,i)=>[r,i]).filter(([r])=>(r.brief.product+' '+r.brief.audience).toLowerCase().includes(q.toLowerCase())).map(([r,i])=>`<article><header><div><b>#${r.id}　${safe(r.brief.product)}</b><br>${r.created} UTC · ${r.brief.goal} · ${money(r.brief.budget)} · ${r.archived?'Archived':'Active'}</div><div><button onclick="show(rows[${i}])">View</button> <button onclick="refresh({id:${r.id},archived:${!r.archived}})">${r.archived?'Restore':'Archive'}</button></div></header></article>`).join('')||'No matching campaigns.'
+}
 </script></html>

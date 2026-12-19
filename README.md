@@ -31,3 +31,11 @@ plans in Admin. Archive and restore one. Refresh and reopen it to show persisten
 ## Checks
 Run sh check.sh with Node 20+ and Python. It uses port 3456, a disposable
 database and mock DOM elements. It writes example.json with two test outputs.
+
+## Render demo
+Deploy render.yaml as a Blueprint with both plans set to free. The service
+uses PostgreSQL through DATABASE_URL and generates a private ADMIN_KEY.
+Use the service Environment panel to retrieve the key privately for Admin.
+Free Render Postgres expires after 30 days. Export any needed data beforehand.
+Local development without DATABASE_URL uses SQLite. The test script isolates
+its temporary SQLite database from the hosted database.

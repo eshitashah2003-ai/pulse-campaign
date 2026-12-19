@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+unset DATABASE_URL RENDER
 tmp=$(mktemp -d)
 export ADMIN_KEY=demo PORT=3456 DB_PATH="$tmp/test.db"
 python3 server.py &

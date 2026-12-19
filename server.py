@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 if not isinstance(data,dict) or type(data.get('id')) != int or type(data.get('archived')) != bool:
                     raise ValueError('Invalid status request.')
-                query('UPDATE campaigns SET archived=? WHERE id=?',(data['archived'],data['id']))
+                query('UPDATE campaigns SET archived=? WHERE id=?',(int(data['archived']),data['id']))
                 return self.send(records())
             self.send({'error':'Page missing'},404)
         except (ValueError,OverflowError,RecursionError) as e:
